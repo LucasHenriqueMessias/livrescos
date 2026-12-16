@@ -19,6 +19,11 @@ export const dynamic = "force-dynamic";
 
 export default async function PartnershipsPage() {
   const posts = await getPartnershipPosts();
+  const whatsappUrl =
+    "https://wa.me/5515981622630?text=" +
+    encodeURIComponent(
+      "Olá! Gostaria de conversar sobre uma parceria literária com o blog Livrescos.",
+    );
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
@@ -54,13 +59,21 @@ export default async function PartnershipsPage() {
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <a
-              href="https://ig.me/m/livrescos"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-gold"
             >
               <HeartHandshake className="h-4 w-4" aria-hidden="true" />
-              Quero enviar um livro
+              Quero enviar um livro (WhatsApp)
+            </a>
+            <a
+              href="https://instagram.com/livrescos.e.livriscos"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost"
+            >
+              Instagram
             </a>
             <span className="chip">
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
@@ -124,8 +137,25 @@ export default async function PartnershipsPage() {
             Autores e editoras
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            Para enviar um livro ou propor uma parceria, fale comigo pelo
-            Instagram. Respondo o mais rápido que consigo.
+            Para enviar um livro ou propor uma parceria, fale comigo pelo{" "}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold underline hover:text-cream"
+            >
+              WhatsApp (+55 15 98162-2630)
+            </a>{" "}
+            ou pelo Instagram{" "}
+            <a
+              href="https://instagram.com/livrescos.e.livriscos"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold underline hover:text-cream"
+            >
+              @livrescos.e.livriscos
+            </a>
+            .
           </p>
         </div>
       </section>

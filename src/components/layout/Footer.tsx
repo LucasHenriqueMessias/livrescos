@@ -48,7 +48,7 @@ export default async function Footer() {
       label: "Instagram",
       href: externalUrl(
         socialLinks?.instagram,
-        "https://instagram.com/livrescos",
+        "https://instagram.com/livrescos.e.livriscos",
         "https://instagram.com/",
       ),
       icon: Instagram,

@@ -99,12 +99,12 @@ export default function SuggestBookPage() {
               calma.
             </p>
             <a
-              href="https://instagram.com/livrescos"
+              href="https://instagram.com/livrescos.e.livriscos"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-gold transition hover:text-gold-soft"
             >
-              @livrescos
+              @livrescos.e.livriscos
               <span aria-hidden="true">→</span>
             </a>
           </div>
