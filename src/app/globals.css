@@ -1,0 +1,322 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --night: #060b19;
+    --midnight: #091124;
+    --surface: #0f1b36;
+    --gold: #f5c767;
+    --gold-deep: #d4af37;
+    --cream: #f8f1d8;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-night font-sans text-ink antialiased;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif text-cream;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: rgba(245, 199, 103, 0.3);
+    color: var(--cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(245, 199, 103, 0.75);
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #060b19;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1c2a49;
+    border: 2px solid #060b19;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2c3d63;
+  }
+}
+
+@layer components {
+  .gold-text {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+  }
+
+  .glass-card {
+    @apply rounded-3xl border border-gold/15 bg-surface/70 shadow-card backdrop-blur-md;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-night transition duration-300 hover:bg-gold-soft hover:shadow-gold-glow;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/35 px-6 py-3 text-sm font-medium text-gold transition duration-300 hover:border-gold/60 hover:bg-gold/10;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-gold/20 bg-midnight/60 px-3 py-1 text-xs font-medium text-muted;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-gold/20 bg-night/70 px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition focus:border-gold/60 focus:bg-night focus:outline-none;
+  }
+
+  .cover-placeholder {
+    background:
+      radial-gradient(circle at 28% 18%, rgba(56, 82, 140, 0.55) 0%, transparent 55%),
+      radial-gradient(circle at 78% 82%, rgba(245, 199, 103, 0.16) 0%, transparent 55%),
+      linear-gradient(160deg, #12203c 0%, #0a1226 55%, #060b19 100%);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*                        CÉU NOTURNO / STARFIELD                             */
+/* -------------------------------------------------------------------------- */
+
+.star-field {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  pointer-events: none;
+}
+
+.star-field--small {
+  background-image:
+    radial-gradient(1px 1px at 18px 24px, rgba(248, 241, 216, 0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 74px 58px, rgba(241, 245, 249, 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 132px 18px, rgba(245, 199, 103, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 166px 96px, rgba(248, 241, 216, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 42px 118px, rgba(241, 245, 249, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 108px 142px, rgba(245, 199, 103, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 196px 62px, rgba(248, 241, 216, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 12px 172px, rgba(241, 245, 249, 0.45) 50%, transparent 51%);
+  background-size: 220px 200px;
+  opacity: 0.75;
+  animation: twinkle 7s ease-in-out infinite alternate;
+}
+
+.star-field--medium {
+  background-image:
+    radial-gradient(1.4px 1.4px at 36px 64px, rgba(248, 241, 216, 0.9) 45%, transparent 55%),
+    radial-gradient(1.4px 1.4px at 148px 32px, rgba(245, 199, 103, 0.85) 45%, transparent 55%),
+    radial-gradient(1.2px 1.2px at 210px 156px, rgba(241, 245, 249, 0.8) 45%, transparent 55%),
+    radial-gradient(1.2px 1.2px at 96px 196px, rgba(248, 241, 216, 0.75) 45%, transparent 55%),
+    radial-gradient(1.6px 1.6px at 260px 88px, rgba(245, 199, 103, 0.7) 45%, transparent 55%),
+    radial-gradient(1.2px 1.2px at 18px 242px, rgba(241, 245, 249, 0.65) 45%, transparent 55%);
+  background-size: 320px 300px;
+  opacity: 0.55;
+  animation: twinkle 10s ease-in-out infinite alternate;
+  animation-delay: -4s;
+}
+
+.star-field--large {
+  background-image:
+    radial-gradient(2px 2px at 64px 88px, rgba(255, 250, 240, 0.95) 40%, rgba(245, 199, 103, 0.4) 55%, transparent 70%),
+    radial-gradient(2.4px 2.4px at 250px 210px, rgba(248, 241, 216, 0.9) 40%, rgba(245, 199, 103, 0.35) 55%, transparent 70%),
+    radial-gradient(1.8px 1.8px at 400px 120px, rgba(255, 250, 240, 0.85) 40%, transparent 70%),
+    radial-gradient(2.2px 2.2px at 150px 360px, rgba(245, 199, 103, 0.8) 40%, transparent 70%);
+  background-size: 480px 440px;
+  opacity: 0.5;
+  animation: twinkle 13s ease-in-out infinite alternate;
+  animation-delay: -7s;
+}
+
+.nebula {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.nebula--indigo {
+  top: -25%;
+  left: -18%;
+  width: 70vw;
+  height: 70vw;
+  opacity: 0.55;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(49, 46, 129, 0.55) 0%,
+    rgba(30, 27, 75, 0.25) 45%,
+    transparent 70%
+  );
+}
+
+.nebula--gold {
+  top: 28%;
+  right: -22%;
+  width: 62vw;
+  height: 62vw;
+  opacity: 0.5;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(245, 199, 103, 0.22) 0%,
+    rgba(212, 175, 55, 0.08) 45%,
+    transparent 70%
+  );
+}
+
+.nebula--violet {
+  bottom: -32%;
+  left: 18%;
+  width: 66vw;
+  height: 56vw;
+  opacity: 0.4;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(76, 29, 149, 0.4) 0%,
+    transparent 70%
+  );
+}
+
+.moon {
+  width: clamp(96px, 11vw, 140px);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fffdf5 0%,
+    #f8f1d8 30%,
+    #f5c767 68%,
+    #c99a2e 100%
+  );
+  -webkit-mask: radial-gradient(circle at 72% 32%, transparent 0 54%, #000 55%);
+  mask: radial-gradient(circle at 72% 32%, transparent 0 54%, #000 55%);
+  animation: float 14s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*                         TIPOGRAFIA DE LEITURA                              */
+/* -------------------------------------------------------------------------- */
+
+.prose {
+  --tw-prose-body: #dbe3f0;
+  --tw-prose-headings: #f8f1d8;
+  --tw-prose-lead: #cbd5e1;
+  --tw-prose-links: #f5c767;
+  --tw-prose-bold: #f8f1d8;
+  --tw-prose-counters: #f5c767;
+  --tw-prose-bullets: #f5c767;
+  --tw-prose-hr: rgba(245, 199, 103, 0.2);
+  --tw-prose-quotes: #f8f1d8;
+  --tw-prose-quote-borders: rgba(245, 199, 103, 0.5);
+  --tw-prose-captions: #94a3b8;
+  --tw-prose-code: #f8f1d8;
+  --tw-prose-pre-code: #f1f5f9;
+  --tw-prose-pre-bg: #0b1226;
+  --tw-prose-th-borders: rgba(245, 199, 103, 0.25);
+  --tw-prose-td-borders: rgba(245, 199, 103, 0.15);
+}
+
+.prose :where(h1, h2, h3, h4) {
+  font-family: var(--font-playfair), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+.prose :where(a) {
+  text-decoration-color: rgba(245, 199, 103, 0.4);
+  text-underline-offset: 3px;
+}
+
+.prose :where(blockquote) {
+  border-left-width: 2px;
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: rgba(15, 27, 54, 0.5);
+  padding: 0.25rem 1.25rem;
+  font-style: italic;
+}
+
+.prose :where(img) {
+  border-radius: 1rem;
+  border: 1px solid rgba(245, 199, 103, 0.18);
+}
+
+.prose :where(hr) {
+  border-color: rgba(245, 199, 103, 0.15);
+}
+
+.prose :where(strong) {
+  color: #f8f1d8;
+}
+
+/* -------------------------------------------------------------------------- */
+/*                      EDITOR ADMINISTRATIVO (TIP TAP)                       */
+/* -------------------------------------------------------------------------- */
+
+.tiptap {
+  min-height: 340px;
+}
+
+.tiptap:focus,
+.tiptap:focus-visible {
+  outline: none;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: rgba(148, 163, 184, 0.55);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .star-field,
+  .moon,
+  .animate-float,
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,36 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // O site não tem cadastro público. Apenas a conta administrativa criada
+    // manualmente no Firebase Authentication pode enviar ou excluir arquivos.
+    function isAdmin() {
+      return request.auth != null;
+    }
+
+    // Limites iguais aos validados no cliente (lib/storage.ts):
+    // JPG, PNG, WebP, GIF ou AVIF, com no máximo 5 MB.
+    function isValidImage() {
+      return request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|gif|avif)');
+    }
+
+    // Capas das publicações (resenhas e diário) enviadas pelo editor.
+    match /covers/posts/{fileName} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidImage();
+      allow delete: if isAdmin();
+    }
+
+    // Capa do cartão "Lendo atualmente" exibido na home.
+    match /covers/currently-reading/{fileName} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidImage();
+      allow delete: if isAdmin();
+    }
+
+    // Qualquer outro caminho do bucket permanece bloqueado por padrão.
+  }
+}

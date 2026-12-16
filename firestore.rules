@@ -1,0 +1,160 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------------------------------------------------------------------
+    // Helpers gerais
+    // ---------------------------------------------------------------------
+
+    // O site não tem cadastro público. Apenas a conta administrativa criada
+    // manualmente no Firebase Authentication (provedor E-mail/senha) deve
+    // existir; qualquer usuário autenticado é tratado como administrador.
+    function isAdmin() {
+      return request.auth != null;
+    }
+
+    function isStringBetween(value, minSize, maxSize) {
+      return value is string
+        && value.size() >= minSize
+        && value.size() <= maxSize;
+    }
+
+    // Visitantes só podem somar +1 em likesCount de um post já publicado.
+    function isValidLikeUpdate(oldData, newData) {
+      return newData.diff(oldData).affectedKeys().hasOnly(['likesCount'])
+        && newData.likesCount is int
+        && (
+          (oldData.keys().hasAny(['likesCount'])
+            && newData.likesCount == oldData.likesCount + 1)
+          || (!oldData.keys().hasAny(['likesCount'])
+            && newData.likesCount == 1)
+        );
+    }
+
+    // Leitores enviam comentários já como pendentes (approved: false) e com
+    // createdAt gerado no servidor. Os campos opcionais só são aceitos se
+    // estiverem dentro dos limites usados pelo formulário.
+    function isValidNewComment(data) {
+      return data.keys().hasAll(['authorName', 'content', 'approved', 'createdAt'])
+        && data.keys().hasOnly([
+          'authorName',
+          'authorInstagram',
+          'content',
+          'approved',
+          'createdAt'
+        ])
+        && isStringBetween(data.authorName, 2, 60)
+        && isStringBetween(data.content, 3, 1200)
+        && data.approved == false
+        && data.createdAt == request.time
+        && (
+          !data.keys().hasAny(['authorInstagram'])
+          || isStringBetween(data.authorInstagram, 1, 40)
+        );
+    }
+
+    // Leitores podem criar indicações apenas no status inicial "unread" e com
+    // createdAt gerado no servidor. Leitura e gestão ficam com o painel.
+    function isValidNewSuggestion(data) {
+      return data.keys().hasAll(['bookTitle', 'status', 'createdAt'])
+        && data.keys().hasOnly([
+          'bookTitle',
+          'bookAuthor',
+          'genre',
+          'suggestedBy',
+          'reason',
+          'status',
+          'createdAt'
+        ])
+        && isStringBetween(data.bookTitle, 2, 120)
+        && data.status == 'unread'
+        && data.createdAt == request.time
+        && (
+          !data.keys().hasAny(['bookAuthor'])
+          || isStringBetween(data.bookAuthor, 1, 80)
+        )
+        && (
+          !data.keys().hasAny(['genre'])
+          || isStringBetween(data.genre, 1, 40)
+        )
+        && (
+          !data.keys().hasAny(['suggestedBy'])
+          || isStringBetween(data.suggestedBy, 1, 60)
+        )
+        && (
+          !data.keys().hasAny(['reason'])
+          || isStringBetween(data.reason, 1, 500)
+        );
+    }
+
+    // ---------------------------------------------------------------------
+    // Posts e comentários
+    // ---------------------------------------------------------------------
+
+    match /posts/{postId} {
+      // Site público: apenas publicações publicadas. Painel: rascunhos também.
+      allow read: if isAdmin() || resource.data.published == true;
+
+      // Criação e exclusão são exclusivas do painel.
+      allow create, delete: if isAdmin();
+
+      // Painel edita qualquer campo; visitantes só incrementam likesCount.
+      allow update: if isAdmin() || (
+        resource.data.published == true
+        && isValidLikeUpdate(resource.data, request.resource.data)
+      );
+
+      match /comments/{commentId} {
+        // No site, somente comentários aprovados de posts publicados.
+        // O painel enxerga pendentes e aprovados de qualquer post.
+        allow read: if isAdmin() || (
+          resource.data.approved == true
+          && get(/databases/$(database)/documents/posts/$(postId)).data.published == true
+        );
+
+        // Leitores só comentam em posts publicados e sempre como pendentes.
+        allow create: if isValidNewComment(request.resource.data)
+          && get(/databases/$(database)/documents/posts/$(postId)).data.published == true;
+
+        // Aprovar, ocultar, editar ou excluir é exclusivo do painel.
+        allow update, delete: if isAdmin();
+      }
+    }
+
+    // Permite a consulta collectionGroup("comments") usada na moderação.
+    match /{path=**}/comments/{commentId} {
+      allow read: if isAdmin();
+    }
+
+    // ---------------------------------------------------------------------
+    // Gêneros
+    // ---------------------------------------------------------------------
+
+    match /genres/{genreId} {
+      // Leitura pública para filtros, cadastro de resenhas e páginas de gênero.
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ---------------------------------------------------------------------
+    // Indicações de livros dos leitores
+    // ---------------------------------------------------------------------
+
+    match /book_suggestions/{suggestionId} {
+      // Visitantes só criam indicações validadas e no status inicial.
+      allow create: if isValidNewSuggestion(request.resource.data);
+      // Listar, alterar status ou excluir é exclusivo do painel.
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ---------------------------------------------------------------------
+    // Configurações do site (cartão "Lendo atualmente", links sociais etc.)
+    // ---------------------------------------------------------------------
+
+    match /settings/{documentId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
