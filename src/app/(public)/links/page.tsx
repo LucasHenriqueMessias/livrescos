@@ -143,11 +143,18 @@ export default async function LinksPage() {
 
   const mainLinks: LinkButtonProps[] = [
     {
+      href: "https://wa.me/5515981622630?text=" + encodeURIComponent("Olá! Gostaria de conversar sobre uma parceria literária com o blog Livrescos."),
+      label: "Quero fazer uma Parceria (WhatsApp)",
+      hint: "Autores e editoras · Fale direto comigo",
+      icon: Sparkles,
+      external: true,
+      highlight: true,
+    },
+    {
       href: "/",
       label: "Ler o blog",
       hint: "Resenhas, diário e novidades",
       icon: BookOpen,
-      highlight: true,
     },
     {
       href: "/diario",
@@ -157,9 +164,9 @@ export default async function LinksPage() {
     },
     {
       href: "/parcerias",
-      label: "Parcerias",
-      hint: "Livros recebidos de autores e editoras",
-      icon: Sparkles,
+      label: "Ver parcerias publicadas",
+      hint: "Livros recebidos e avaliações",
+      icon: BookMarked,
     },
     {
       href: "/indique",
@@ -171,9 +178,9 @@ export default async function LinksPage() {
 
   const socials: LinkButtonProps[] = [
     {
-      href: `https://instagram.com/${instagramHandle}`,
+      href: "https://instagram.com/livrescos.e.livriscos",
       label: "Instagram",
-      hint: `@${instagramHandle}`,
+      hint: "@livrescos.e.livriscos",
       icon: Instagram,
       external: true,
     },
@@ -283,12 +290,12 @@ export default async function LinksPage() {
       </div>
 
       <a
-        href={`https://ig.me/m/${instagramHandle}`}
+        href="https://instagram.com/livrescos.e.livriscos"
         target="_blank"
         rel="noopener noreferrer"
         className="mt-4 text-xs text-muted transition hover:text-gold"
       >
-        Contato para parcerias pelo direct →
+        Acompanhe no Instagram (@livrescos.e.livriscos) →
       </a>
 
       <p className="mt-12 text-center text-[11px] text-muted/60">
